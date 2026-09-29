@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>家計簿 | Receipt Ledger</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">◒</span><span>ledgerly</span></div>
+      <p class="eyebrow">PERSONAL FINANCE</p>
+      <nav>
+        <button class="nav-item active" data-view="dashboard"><span>⌂</span>ダッシュボード</button>
+        <button class="nav-item" data-view="receipts"><span>▤</span>レシート一覧</button>
+        <button class="nav-item" data-view="subscriptions"><span>↻</span>固定費・サブスク</button>
+        <button class="nav-item" data-view="compare"><span>⌁</span>価格を比較</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sync-card"><span class="status-dot"></span><div><strong>ローカル保存中</strong><small>データはこの端末に保存</small></div></div>
+        <button class="nav-item"><span>⚙</span>設定</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div><p class="eyebrow">TUESDAY, SEPTEMBER 29, 2026</p><h1 id="page-title">おかえりなさい、なおひろさん。</h1></div>
+        <div class="top-actions"><button class="icon-button" aria-label="通知">♧</button><button class="avatar">N</button></div>
+      </header>
+
+      <section id="dashboard-view" class="view active-view">
+        <div class="hero-row"><div><p class="eyebrow accent">OVERVIEW / 2026年9月</p><h2>今月の家計を見渡す</h2></div><button class="primary-button" id="upload-trigger">＋ レシートを追加</button><input id="receipt-upload" type="file" accept="image/*" hidden></div>
+        <div class="stats-grid">
+          <article class="stat-card featured"><div class="stat-head"><span>今月の支出</span><span class="trend down">↘ 8.4%</span></div><strong id="month-total">¥84,260</strong><small>先月より <b>¥7,710</b> 少ない</small><div class="sparkline"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+          <article class="stat-card"><div class="stat-head"><span>年間累計</span><span class="muted">2026年</span></div><strong>¥758,430</strong><small>予算進捗 <b>63%</b></small><div class="progress"><span style="width:63%"></span></div></article>
+          <article class="stat-card"><div class="stat-head"><span>固定費</span><span class="trend neutral">5件</span></div><strong>¥18,980</strong><small>次回の引き落とし <b>10月1日</b></small><div class="sub-badges"><span>Google One</span><span>写真共有</span></div></article>
+        </div>
+
+        <div class="content-grid">
+          <article class="panel chart-panel"><div class="panel-header"><div><p class="eyebrow">MONTHLY SPENDING</p><h3>月ごとの支出</h3></div><select id="chart-filter"><option>すべての支出</option><option>食費</option><option>固定費</option><option>日用品</option></select></div><div class="chart-wrap"><div class="y-axis"><span>¥120k</span><span>¥80k</span><span>¥40k</span><span>¥0</span></div><div class="chart"><div class="gridline g1"></div><div class="gridline g2"></div><div class="gridline g3"></div><div class="bars"><div class="bar-col"><i style="height:58%"></i><b>4月</b></div><div class="bar-col"><i style="height:71%"></i><b>5月</b></div><div class="bar-col"><i style="height:49%"></i><b>6月</b></div><div class="bar-col"><i style="height:77%"></i><b>7月</b></div><div class="bar-col"><i style="height:65%"></i><b>8月</b></div><div class="bar-col current"><i style="height:54%"></i><b>9月</b></div></div></div></div></article>
+          <article class="panel category-panel"><div class="panel-header"><div><p class="eyebrow">BY CATEGORY</p><h3>項目別の内訳</h3></div><button class="text-button">詳細を見る →</button></div><div class="donut-row"><div class="donut"><span>¥84,260<small>合計</small></span></div><div class="legend"><div><i class="dot food"></i><span>食費</span><b>¥38,400</b></div><div><i class="dot daily"></i><span>日用品</span><b>¥16,880</b></div><div><i class="dot fixed"></i><span>固定費</span><b>¥18,980</b></div><div><i class="dot other"></i><span>その他</span><b>¥9,920</b></div></div></div></article>
+        </div>
+
+        <div class="content-grid lower"><article class="panel"><div class="panel-header"><div><p class="eyebrow">RECENT ACTIVITY</p><h3>最近の支出</h3></div><button class="text-button" data-view-link="receipts">すべて見る →</button></div><div id="recent-list" class="expense-list"></div></article><article class="panel insight-panel"><p class="eyebrow accent">INSIGHT</p><h3>先月より食費が<br><em>¥4,320 少ない</em>です</h3><p>買い物先の比較で、今月はスーパーAの利用が多く、平均単価が下がっています。</p><button class="secondary-button" data-view-link="compare">価格比較を見る</button></article></div>
+      </section>
+
+      <section id="receipts-view" class="view"><div class="hero-row"><div><p class="eyebrow accent">RECEIPTS</p><h2>レシート一覧</h2></div><button class="primary-button" id="upload-trigger-2">＋ レシートを追加</button></div><div class="panel"><div class="toolbar"><input class="search" id="receipt-search" placeholder="⌕  商品名や購入先を検索"><select><option>すべての月</option><option>2026年9月</option><option>2026年8月</option></select></div><div id="all-receipts" class="receipt-table"></div></div></section>
+
+      <section id="subscriptions-view" class="view"><div class="hero-row"><div><p class="eyebrow accent">RECURRING COSTS</p><h2>固定費・サブスク</h2></div><button class="primary-button" id="add-subscription">＋ 固定費を追加</button></div><div class="subscription-grid" id="subscription-list"></div></section>
+
+      <section id="compare-view" class="view"><div class="hero-row"><div><p class="eyebrow accent">PRICE CHECK</p><h2>どこで買うと安い？</h2></div><button class="secondary-button">税込み価格で表示</button></div><div class="panel compare-panel"><div class="panel-header"><div><p class="eyebrow">UNIT PRICE</p><h3>商品別の価格比較</h3></div><select><option>すべての商品</option><option>卵</option><option>牛乳</option><option>コーヒー</option></select></div><div id="compare-list"></div></div></section>
+    </main>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
