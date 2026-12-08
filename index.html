@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#22272a">
   <title>家計簿 | Receipt Ledger</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,41 +22,208 @@
         <button class="nav-item" data-view="compare"><span>⌁</span>価格を比較</button>
       </nav>
       <div class="sidebar-bottom">
-        <div class="sync-card"><span class="status-dot"></span><div><strong>ローカル保存中</strong><small>データはこの端末に保存</small></div></div>
-        <button class="nav-item"><span>⚙</span>設定</button>
+        <div class="sync-card"><span class="status-dot"></span><div><strong>ローカル保存中</strong><small id="sync-label">データはこの端末に保存</small></div></div>
+        <button class="nav-item" id="open-settings"><span>⚙</span>設定</button>
       </div>
     </aside>
 
     <main class="main-content">
       <header class="topbar">
-        <div><p class="eyebrow">TUESDAY, SEPTEMBER 29, 2026</p><h1 id="page-title">おかえりなさい、なおひろさん。</h1></div>
-        <div class="top-actions"><button class="icon-button" aria-label="通知">♧</button><button class="avatar">N</button></div>
+        <div><p class="eyebrow" id="today-label">TUESDAY, SEPTEMBER 29, 2026</p><h1 id="page-title">おかえりなさい、なおひろさん。</h1></div>
+        <div class="top-actions"><button class="icon-button" aria-label="通知" id="notify-button">♧</button><button class="avatar">N</button></div>
       </header>
 
       <section id="dashboard-view" class="view active-view">
-        <div class="hero-row"><div><p class="eyebrow accent">OVERVIEW / 2026年9月</p><h2>今月の家計を見渡す</h2></div><button class="primary-button" id="upload-trigger">＋ レシートを追加</button><input id="receipt-upload" type="file" accept="image/*" hidden></div>
+        <div class="demo-banner" id="demo-banner" hidden>
+          <span><b>サンプルデータ</b>が入っています。実際の家計を記録する前に削除できます。</span>
+          <button class="text-button" id="clear-demo-inline">サンプルを削除</button>
+        </div>
+        <div class="hero-row"><div><p class="eyebrow accent" id="overview-label">OVERVIEW / 2026年9月</p><h2>今月の家計を見渡す</h2></div><button class="primary-button" id="upload-trigger">＋ レシートを追加</button><input id="receipt-upload" type="file" accept="image/*" hidden></div>
         <div class="stats-grid">
-          <article class="stat-card featured"><div class="stat-head"><span>今月の支出</span><span class="trend down">↘ 8.4%</span></div><strong id="month-total">¥84,260</strong><small>先月より <b>¥7,710</b> 少ない</small><div class="sparkline"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
-          <article class="stat-card"><div class="stat-head"><span>年間累計</span><span class="muted">2026年</span></div><strong>¥758,430</strong><small>予算進捗 <b>63%</b></small><div class="progress"><span style="width:63%"></span></div></article>
-          <article class="stat-card"><div class="stat-head"><span>固定費</span><span class="trend neutral">5件</span></div><strong>¥18,980</strong><small>次回の引き落とし <b>10月1日</b></small><div class="sub-badges"><span>Google One</span><span>写真共有</span></div></article>
+          <article class="stat-card featured"><div class="stat-head"><span>今月の支出</span><span class="trend down" id="month-trend">↘ 0%</span></div><strong id="month-total">¥0</strong><small id="month-compare">先月より ¥0 少ない</small><div class="sparkline" id="sparkline"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+          <article class="stat-card"><div class="stat-head"><span>年間累計</span><span class="muted" id="year-label">2026年</span></div><strong id="year-total">¥0</strong><small>予算進捗 <b id="budget-percent">0%</b></small><div class="progress"><span id="budget-bar" style="width:0%"></span></div></article>
+          <article class="stat-card"><div class="stat-head"><span>固定費</span><span class="trend neutral" id="fixed-count">0件</span></div><strong id="fixed-total">¥0</strong><small>次回の引き落とし <b id="fixed-next">—</b></small><div class="sub-badges" id="sub-badges"></div></article>
         </div>
 
         <div class="content-grid">
-          <article class="panel chart-panel"><div class="panel-header"><div><p class="eyebrow">MONTHLY SPENDING</p><h3>月ごとの支出</h3></div><select id="chart-filter"><option>すべての支出</option><option>食費</option><option>固定費</option><option>日用品</option></select></div><div class="chart-wrap"><div class="y-axis"><span>¥120k</span><span>¥80k</span><span>¥40k</span><span>¥0</span></div><div class="chart"><div class="gridline g1"></div><div class="gridline g2"></div><div class="gridline g3"></div><div class="bars"><div class="bar-col"><i style="height:58%"></i><b>4月</b></div><div class="bar-col"><i style="height:71%"></i><b>5月</b></div><div class="bar-col"><i style="height:49%"></i><b>6月</b></div><div class="bar-col"><i style="height:77%"></i><b>7月</b></div><div class="bar-col"><i style="height:65%"></i><b>8月</b></div><div class="bar-col current"><i style="height:54%"></i><b>9月</b></div></div></div></div></article>
-          <article class="panel category-panel"><div class="panel-header"><div><p class="eyebrow">BY CATEGORY</p><h3>項目別の内訳</h3></div><button class="text-button">詳細を見る →</button></div><div class="donut-row"><div class="donut"><span>¥84,260<small>合計</small></span></div><div class="legend"><div><i class="dot food"></i><span>食費</span><b>¥38,400</b></div><div><i class="dot daily"></i><span>日用品</span><b>¥16,880</b></div><div><i class="dot fixed"></i><span>固定費</span><b>¥18,980</b></div><div><i class="dot other"></i><span>その他</span><b>¥9,920</b></div></div></div></article>
+          <article class="panel chart-panel"><div class="panel-header"><div><p class="eyebrow">MONTHLY SPENDING</p><h3>月ごとの支出</h3></div><select id="chart-filter"><option value="all">すべての支出</option><option value="食費">食費</option><option value="固定費">固定費</option><option value="日用品">日用品</option></select></div><div class="chart-wrap"><div class="y-axis" id="y-axis"><span>¥0</span><span>¥0</span><span>¥0</span><span>¥0</span></div><div class="chart"><div class="gridline g1"></div><div class="gridline g2"></div><div class="gridline g3"></div><div class="bars" id="chart-bars"></div></div></div></article>
+          <article class="panel category-panel"><div class="panel-header"><div><p class="eyebrow">BY CATEGORY</p><h3>項目別の内訳</h3></div><button class="text-button" data-view-link="receipts">詳細を見る →</button></div><div class="donut-row"><div class="donut" id="donut"><span id="donut-total">¥0<small>合計</small></span></div><div class="legend" id="legend"></div></div></article>
         </div>
 
-        <div class="content-grid lower"><article class="panel"><div class="panel-header"><div><p class="eyebrow">RECENT ACTIVITY</p><h3>最近の支出</h3></div><button class="text-button" data-view-link="receipts">すべて見る →</button></div><div id="recent-list" class="expense-list"></div></article><article class="panel insight-panel"><p class="eyebrow accent">INSIGHT</p><h3>先月より食費が<br><em>¥4,320 少ない</em>です</h3><p>買い物先の比較で、今月はスーパーAの利用が多く、平均単価が下がっています。</p><button class="secondary-button" data-view-link="compare">価格比較を見る</button></article></div>
+        <div class="content-grid lower"><article class="panel"><div class="panel-header"><div><p class="eyebrow">RECENT ACTIVITY</p><h3>最近の支出</h3></div><button class="text-button" data-view-link="receipts">すべて見る →</button></div><div id="recent-list" class="expense-list"></div></article><article class="panel insight-panel"><p class="eyebrow accent">INSIGHT</p><h3 id="insight-title">まだ記録がありません</h3><p id="insight-body">レシートを追加すると、先月との比較や買い物の傾向が出ます。</p><button class="secondary-button" data-view-link="compare">価格比較を見る</button></article></div>
       </section>
 
-      <section id="receipts-view" class="view"><div class="hero-row"><div><p class="eyebrow accent">RECEIPTS</p><h2>レシート一覧</h2></div><button class="primary-button" id="upload-trigger-2">＋ レシートを追加</button></div><div class="panel"><div class="toolbar"><input class="search" id="receipt-search" placeholder="⌕  商品名や購入先を検索"><select><option>すべての月</option><option>2026年9月</option><option>2026年8月</option></select></div><div id="all-receipts" class="receipt-table"></div></div></section>
+      <section id="receipts-view" class="view"><div class="hero-row"><div><p class="eyebrow accent">RECEIPTS</p><h2>レシート一覧</h2></div><button class="primary-button" id="upload-trigger-2">＋ レシートを追加</button></div><div class="panel"><div class="toolbar"><input class="search" id="receipt-search" placeholder="⌕  商品名や購入先を検索"><select id="month-filter"><option value="all">すべての月</option></select></div><div id="all-receipts" class="receipt-table"></div></div></section>
 
       <section id="subscriptions-view" class="view"><div class="hero-row"><div><p class="eyebrow accent">RECURRING COSTS</p><h2>固定費・サブスク</h2></div><button class="primary-button" id="add-subscription">＋ 固定費を追加</button></div><div class="subscription-grid" id="subscription-list"></div></section>
 
-      <section id="compare-view" class="view"><div class="hero-row"><div><p class="eyebrow accent">PRICE CHECK</p><h2>どこで買うと安い？</h2></div><button class="secondary-button">税込み価格で表示</button></div><div class="panel compare-panel"><div class="panel-header"><div><p class="eyebrow">UNIT PRICE</p><h3>商品別の価格比較</h3></div><select><option>すべての商品</option><option>卵</option><option>牛乳</option><option>コーヒー</option></select></div><div id="compare-list"></div></div></section>
+      <section id="compare-view" class="view"><div class="hero-row"><div><p class="eyebrow accent">PRICE CHECK</p><h2>どこで買うと安い？</h2></div><button class="secondary-button" id="tax-toggle">税抜価格で表示</button></div><div class="panel compare-panel"><div class="panel-header"><div><p class="eyebrow">UNIT PRICE</p><h3>商品別の価格比較</h3></div><select id="compare-filter"><option value="all">すべての商品</option></select></div><div id="compare-list"></div></div></section>
     </main>
   </div>
+
+  <!-- 支出の入力 -->
+  <div class="modal-backdrop" id="expense-modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="expense-modal-title">
+      <header class="modal-head">
+        <div><p class="eyebrow accent">NEW RECEIPT</p><h3 id="expense-modal-title">支出を記録する</h3></div>
+        <button class="modal-close" type="button" data-close="expense-modal" aria-label="閉じる">✕</button>
+      </header>
+      <form class="modal-form" id="expense-form">
+        <div class="field-row">
+          <label>日付<input name="date" type="date" required></label>
+          <label>カテゴリ<input name="tag" list="category-options" placeholder="食費" required autocomplete="off"><datalist id="category-options"></datalist></label>
+        </div>
+        <label>購入先<input name="store" placeholder="スーパーA" required autocomplete="off"></label>
+        <label>品目<input name="item" placeholder="卵・牛乳・野菜" required autocomplete="off"></label>
+        <div class="field-row">
+          <label>金額<input name="amount" type="number" min="0" step="1" inputmode="numeric" placeholder="0" required></label>
+          <label>税率<select name="taxRate"><option value="10">10%</option><option value="8">8%（軽減）</option><option value="0">非課税</option></select></label>
+        </div>
+        <div class="field-row">
+          <label>数量<input name="quantity" type="number" min="0" step="any" inputmode="decimal" value="1"></label>
+          <label>単位<input name="unit" list="unit-options" placeholder="個" autocomplete="off"><datalist id="unit-options"><option value="個"></option><option value="枚"></option><option value="本"></option><option value="袋"></option><option value="パック"></option><option value="箱"></option><option value="g"></option><option value="kg"></option><option value="ml"></option><option value="L"></option></datalist></label>
+        </div>
+        <p class="form-note">数量と単位を入れると、内容量が違う商品でも<strong>単価</strong>で比べられます。</p>
+        <div class="field">
+          <span class="field-label">入力する金額は</span>
+          <div class="segmented">
+            <label><input type="radio" name="taxMode" value="incl" checked><span>税込で入力</span></label>
+            <label><input type="radio" name="taxMode" value="excl"><span>税抜で入力</span></label>
+          </div>
+        </div>
+        <p class="form-note" id="tax-preview">税込 ¥0 として保存します</p>
+        <div class="modal-actions">
+          <button type="button" class="secondary-button" data-close="expense-modal">キャンセル</button>
+          <button type="submit" class="primary-button">保存する</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 固定費の入力 -->
+  <div class="modal-backdrop" id="sub-modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="sub-modal-title">
+      <header class="modal-head">
+        <div><p class="eyebrow accent">RECURRING</p><h3 id="sub-modal-title">固定費を追加する</h3></div>
+        <button class="modal-close" type="button" data-close="sub-modal" aria-label="閉じる">✕</button>
+      </header>
+      <form class="modal-form" id="sub-form">
+        <label>サービス名<input name="name" placeholder="Google One" required autocomplete="off"></label>
+        <label>プラン名<input name="plan" placeholder="200GB ストレージ" autocomplete="off"></label>
+        <div class="field-row">
+          <label>毎月の金額（税込）<input name="amount" type="number" min="0" step="1" inputmode="numeric" placeholder="0" required></label>
+          <label>引き落とし日<input name="day" type="number" min="1" max="31" step="1" inputmode="numeric" value="1" required></label>
+        </div>
+        <p class="form-note">毎月その日になると、固定費として自動で記録されます。</p>
+        <div class="modal-actions">
+          <button type="button" class="secondary-button" data-close="sub-modal">キャンセル</button>
+          <button type="submit" class="primary-button">追加する</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 設定 -->
+  <div class="modal-backdrop" id="settings-modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title">
+      <header class="modal-head">
+        <div><p class="eyebrow accent">SETTINGS</p><h3 id="settings-modal-title">設定とバックアップ</h3></div>
+        <button class="modal-close" type="button" data-close="settings-modal" aria-label="閉じる">✕</button>
+      </header>
+      <form class="modal-form" id="budget-form">
+        <label>年間予算<input name="budget" type="number" min="0" step="10000" inputmode="numeric"></label>
+        <div class="modal-actions"><button type="submit" class="primary-button">予算を保存</button></div>
+      </form>
+      <div class="settings-block">
+        <h4>表記ゆれペア（誤補正の調整）</h4>
+        <p class="form-note">OCRが混同しやすい文字の組です。ここにある組だけが「1文字違い」の補正対象になります。不要な組は✕で無効にできます。</p>
+        <div class="pair-add">
+          <input id="pair-a" maxlength="1" placeholder="牛" aria-label="文字1">
+          <span>⇄</span>
+          <input id="pair-b" maxlength="1" placeholder="午" aria-label="文字2">
+          <button class="secondary-button" type="button" id="pair-add-btn">追加</button>
+        </div>
+        <p class="form-note" id="pair-stats"></p>
+        <div class="pair-chips" id="pair-list"></div>
+        <details class="pair-disabled-wrap" id="pair-disabled-wrap" hidden>
+          <summary>無効にしたペア<span id="pair-disabled-count"></span></summary>
+          <div class="pair-chips disabled" id="pair-disabled-list"></div>
+        </details>
+        <div class="pair-test">
+          <label>補正の動作確認<input id="pair-test-input" placeholder="牛肉 など" autocomplete="off"></label>
+          <p class="form-note" id="pair-test-result">語を入れると、どう補正されるかを表示します。</p>
+        </div>
+        <div class="settings-actions">
+          <button class="secondary-button" type="button" id="pair-reset">ペアを初期状態に戻す</button>
+        </div>
+      </div>
+      <div class="settings-block">
+        <h4>品目辞書</h4>
+        <p class="form-note">よく買う品目（牛乳・卵・パンなど）の辞書で、OCRの漢字の崩れを補正します。保存した品目名は自動で覚えます。</p>
+        <p class="form-note" id="dict-count">覚えた品目: 0件</p>
+        <div class="settings-actions">
+          <button class="secondary-button" type="button" id="dict-clear">覚えた品目をリセット</button>
+        </div>
+      </div>
+      <div class="settings-block">
+        <h4>バックアップ</h4>
+        <p class="form-note">データはこの端末のブラウザにだけ保存されます。機種変更の前に書き出してください。</p>
+        <div class="settings-actions">
+          <button class="secondary-button" type="button" id="export-data">JSONで書き出す</button>
+          <button class="secondary-button" type="button" id="import-trigger">JSONを読み込む</button>
+          <input type="file" id="import-file" accept="application/json,.json" hidden>
+        </div>
+      </div>
+      <div class="settings-block danger">
+        <h4>データの削除</h4>
+        <div class="settings-actions">
+          <button class="secondary-button" type="button" id="clear-demo">サンプルデータを削除</button>
+          <button class="secondary-button danger-button" type="button" id="reset-data">すべて削除</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- レシート読み取り -->
+  <div class="modal-backdrop" id="ocr-modal" hidden>
+    <div class="modal wide" role="dialog" aria-modal="true" aria-labelledby="ocr-title">
+      <header class="modal-head">
+        <div><p class="eyebrow accent">SCAN RECEIPT</p><h3 id="ocr-title">レシートを読み取っています</h3></div>
+        <button class="modal-close" type="button" data-close="ocr-modal" aria-label="閉じる">✕</button>
+      </header>
+      <div class="ocr-progress" id="ocr-progress-wrap">
+        <div class="ocr-thumb"><img id="ocr-thumb" alt="読み取り中のレシート"></div>
+        <div class="ocr-progress-body">
+          <div class="ocr-bar"><span id="ocr-bar"></span></div>
+          <p class="form-note" id="ocr-status">準備しています…</p>
+        </div>
+      </div>
+      <div id="ocr-result" hidden>
+        <div class="ocr-grid">
+          <div class="ocr-image"><img id="ocr-image" alt="読み取ったレシート"></div>
+          <div class="ocr-fields">
+            <label>購入先<input id="ocr-store" autocomplete="off"></label>
+            <label>日付<input id="ocr-date" type="date"></label>
+            <label>合計金額<input id="ocr-total" type="number" min="0" inputmode="numeric"></label>
+            <p class="form-note">読み取り結果は候補です。違っていたら直してください。</p>
+          </div>
+        </div>
+        <p class="eyebrow ocr-lines-title">明細の候補<span>（押すと「品目と金額」に入ります）</span></p>
+        <p class="form-note dict-note" id="ocr-dict-note" hidden></p>
+        <div class="ocr-lines" id="ocr-lines"></div>
+        <details class="ocr-raw"><summary>認識したテキストを見る</summary><pre id="ocr-text"></pre></details>
+      </div>
+      <div class="modal-actions">
+        <button class="secondary-button" type="button" data-close="ocr-modal">キャンセル</button>
+        <button class="primary-button" type="button" id="ocr-apply" disabled>この内容で入力する</button>
+      </div>
+    </div>
+  </div>
+
   <div class="toast" id="toast"></div>
+  <script src="dict.js"></script>
+  <script src="ocr.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
